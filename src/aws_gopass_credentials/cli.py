@@ -1,8 +1,3 @@
-#!/usr/bin/env -S uv run --quiet --script
-# /// script
-# requires-python = ">=3.12"
-# dependencies = ["boto3"]
-# ///
 """AWS ``credential_process`` helper that keeps long-lived IAM keys in gopass.
 
 Secret layout (one gopass entry per profile)::
@@ -14,7 +9,7 @@ Secret layout (one gopass entry per profile)::
 Typical ``~/.aws/config``::
 
     [profile identity]
-    credential_process = aws-gopass-credentials.py credentials identity --mfa-serial arn:aws:iam::<acct>:mfa/<user>
+    credential_process = aws-gopass-credentials credentials identity --mfa-serial arn:aws:iam::<acct>:mfa/<user>
 
     [profile awsmfa-example]
     role_arn = arn:aws:iam::<acct>:role/ReadOnlyCLI
