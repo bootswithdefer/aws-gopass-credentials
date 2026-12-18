@@ -12,10 +12,16 @@ expect. Terraform/OpenTofu, boto3, and anything else that reads the shared AWS c
 
 ## Install
 
-Put the script on your `PATH`, for example:
+Install from PyPI:
 
 ```sh
-ln -s "$PWD/aws-gopass-credentials.py" ~/bin/aws-gopass-credentials.py
+uv tool install aws-gopass-credentials
+```
+
+From a checkout:
+
+```sh
+uv tool install .
 ```
 
 ## Secret layout
@@ -30,8 +36,8 @@ access_key_id: AKIA...
 Import existing keys from `~/.aws/credentials` (skips `[default]` and profiles that carry session fields):
 
 ```sh
-aws-gopass-credentials.py import --dry-run
-aws-gopass-credentials.py import
+aws-gopass-credentials import --dry-run
+aws-gopass-credentials import
 ```
 
 Existing entries are skipped unless you pass `--force`. After verifying the setup, remove the plaintext keys from `~/.aws/credentials`: the
@@ -42,7 +48,7 @@ AWS CLI prefers static keys in that file over `credential_process`.
 ```ini
 [profile identity]
 region = us-east-1
-credential_process = aws-gopass-credentials.py credentials identity --mfa-serial arn:aws:iam::<account>:mfa/<user>
+credential_process = aws-gopass-credentials credentials identity --mfa-serial arn:aws:iam::<account>:mfa/<user>
 
 [profile example-ro]
 role_arn = arn:aws:iam::<account>:role/ReadOnlyCLI
@@ -76,7 +82,14 @@ uv run ty check
 uvx prek install   # git hooks
 ```
 
-The script is self-contained (PEP 723 inline metadata). `boto3` is declared in both the script header and `pyproject.toml`; keep them in sync.
+## Releasing
+
+1. Bump `version` in `pyproject.toml` and merge the change to `main`.
+2. Push a matching tag: `git tag v<version> && git push origin v<version>`.
+
+The `release` workflow checks that the tag matches the version, runs the tests, builds, and publishes to PyPI through
+[trusted publishing](https://docs.pypi.org/trusted-publishers/). No token is stored. The `pypi` GitHub environment is the one registered on PyPI.
+
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/).
 
 ## License

@@ -1,36 +1,14 @@
-#!/usr/bin/env -S uv run --quiet --script
-# /// script
-# requires-python = ">=3.12"
-# dependencies = ["pytest"]
-# ///
 from __future__ import annotations
 
 import configparser
-import importlib.util
 import json
 import stat
-import sys
 from datetime import UTC, datetime, timedelta
-from pathlib import Path
 
 import pytest
 
-SCRIPT = Path(__file__).resolve().parent / "aws-gopass-credentials.py"
+from aws_gopass_credentials import cli as m
 
-
-def _load():
-    if str(SCRIPT.parent) not in sys.path:
-        sys.path.insert(0, str(SCRIPT.parent))
-    spec = importlib.util.spec_from_file_location("aws_gopass_credentials", SCRIPT)
-    assert spec and spec.loader
-    module = importlib.util.module_from_spec(spec)
-    # @dataclass resolves annotations through sys.modules, so register before executing.
-    sys.modules[spec.name] = module
-    spec.loader.exec_module(module)
-    return module
-
-
-m = _load()
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 
 
@@ -226,7 +204,3 @@ class TestMain:
         monkeypatch.setattr(m, "credentials", boom)
         assert m.main(["credentials", "identity", "--mfa-serial", "arn:mfa"]) == 1
         assert "nope" in capsys.readouterr().err
-
-
-if __name__ == "__main__":
-    sys.exit(pytest.main([__file__, "-q"]))
