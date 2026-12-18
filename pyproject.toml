@@ -1,0 +1,20 @@
+[project]
+name = "aws-gopass-credentials"
+version = "0.1.0"
+description = "AWS credential_process helper that keeps long-lived IAM keys in gopass and caches MFA sessions"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["boto3"]
+
+[dependency-groups]
+dev = ["pytest", "ruff", "ty"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 160
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+python_files = ["test_*.py"]
