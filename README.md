@@ -78,3 +78,7 @@ uvx prek install   # git hooks
 
 The script is self-contained (PEP 723 inline metadata). `boto3` is declared in both the script header and `pyproject.toml`; keep them in sync.
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/).
+
+## License
+
+[MIT](LICENSE)

@@ -3,6 +3,8 @@ name = "aws-gopass-credentials"
 version = "0.1.0"
 description = "AWS credential_process helper that keeps long-lived IAM keys in gopass and caches MFA sessions"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = ["boto3"]
 
